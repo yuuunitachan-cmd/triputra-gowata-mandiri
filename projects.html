@@ -3,188 +3,19 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="images/logo.png">
     <title>Proyek - TRITAMA | Portfolio Kontraktor Listrik</title>
-    <meta name="description" content="Portfolio proyek PT. Triputra Gowata Mandiri - Relokasi PJU Belopa, Instalasi IKR WiFi, Jaringan Distribusi Listrik">
+    <meta name="description" content="Portfolio proyek PT. Triputra Gowata Mandiri - Relokasi PJU Belopa, Instalasi IKR WiFi, Jaringan Distribusi Listrik, Pasang Baru Listrik, Gardu dan Trafo, Program Magang">
     
     <!-- FRAMEWORK SAMA PERSIS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/style.css">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        'inter': ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        'electric-blue': '#1e40af',
-                        'electric-orange': '#f59e0b',
-                        'dark-blue': '#1e3a8a',
-                        'light-blue': '#dbeafe',
-                    },
-                    animation: {
-                        'float': 'float 6s ease-in-out infinite',
-                        'pulse-glow': 'pulse-glow 2s ease-in-out infinite alternate',
-                        'slide-in': 'slide-in 0.8s ease-out',
-                        'fade-in': 'fade-in 0.8s ease-out',
-                    }
-                }
-            }
-        }
-    </script>
     
-    <style>
-        * {
-            font-family: 'Inter', sans-serif;
-        }
-        
-        @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-20px) rotate(5deg); }
-        }
-        
-        @keyframes pulse-glow {
-            0% { 
-                box-shadow: 0 0 20px rgba(59, 130, 246, 0.5);
-                transform: scale(1);
-            }
-            100% { 
-                box-shadow: 0 0 30px rgba(59, 130, 246, 0.8), 0 0 40px rgba(59, 130, 246, 0.3);
-                transform: scale(1.05);
-            }
-        }
-        
-        @keyframes slide-in {
-            0% { opacity: 0; transform: translateY(50px) scale(0.9); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
-        }
-        
-        @keyframes fade-in {
-            0% { opacity: 0; }
-            100% { opacity: 1; }
-        }
-        
-        .gradient-text {
-            background: linear-gradient(135deg, #1e40af 0%, #f59e0b 50%, #1e40af 100%);
-            background-size: 200% 200%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradient 3s ease infinite;
-        }
-        
-        @keyframes gradient {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
-        .section-bg {
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-            position: relative;
-        }
-        
-        .section-bg::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.6);
-            z-index: 1;
-        }
-        
-        .section-bg > * {
-            position: relative;
-            z-index: 2;
-        }
-        
-        #projects-hero { 
-         background-image: url('images/gallery-bg.jpg'); 
-        }
-
-        #projects-hero::before { 
-         background: rgba(0, 0, 0, 0.7);
-        }
-        
-        .card-hover {
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        
-        .card-hover:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
-        }
-        
-        .electric-glow {
-            box-shadow: 0 0 20px rgba(245, 158, 11, 0.5);
-            transition: all 0.3s ease;
-        }
-        
-        .electric-glow:hover {
-            box-shadow: 0 0 30px rgba(245, 158, 11, 0.8), 0 0 40px rgba(245, 158, 11, 0.3);
-            transform: translateY(-5px) scale(1.02);
-        }
-        /* =========================== */
-/* RESPONSIVE FIXES - PROJECTS */
-/* =========================== */
-
-@media (max-width: 640px) {
-    .text-5xl, .text-6xl, .text-7xl {
-        font-size: 2.5rem !important;
-        line-height: 1.2 !important;
-    }
-    
-    .text-4xl {
-        font-size: 2rem !important;
-    }
-    
-    .py-20 {
-        padding-top: 3rem !important;
-        padding-bottom: 3rem !important;
-    }
-    
-    .py-16 {
-        padding-top: 2rem !important;
-        padding-bottom: 2rem !important;
-    }
-    
-    .p-8 {
-        padding: 1.5rem !important;
-    }
-    
-    .p-6 {
-        padding: 1rem !important;
-    }
-    
-    .grid-cols-2, .grid-cols-3 {
-        grid-template-columns: 1fr !important;
-    }
-    
-    img {
-        max-width: 100% !important;
-        height: auto !important;
-    }
-    
-    input, select, textarea {
-        font-size: 16px !important;
-        min-height: 44px !important;
-    }
-}
-
-@media (max-width: 380px) {
-    .text-4xl {
-        font-size: 1.75rem !important;
-    }
-}
-    </style>
 </head>
 <body class="bg-white font-inter">
     <!-- Navigation SAMA PERSIS -->
@@ -280,17 +111,17 @@
     <section class="py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <!-- Project 1 Detail -->
-            <div class="bg-white rounded-3xl p-8 shadow-2xl mb-16 card-hover">
+            <div class="proj-card bg-white rounded-3xl p-6 shadow-2xl mb-10 card-hover">
                 <div class="grid lg:grid-cols-2 gap-8 items-center">
                     <div>
-                        <div class="inline-flex items-center px-4 py-2 bg-electric-orange text-white text-sm rounded-full mb-4 font-semibold">
+                        <div class="inline-flex items-center px-3 py-1.5 bg-electric-orange text-white text-sm rounded-full mb-3 font-semibold">
                             <i class="fas fa-lightbulb mr-2"></i>
                             Penerangan Jalan Umum
                         </div>
-                        <h2 class="text-4xl font-black text-gray-800 mb-4">
+                        <h2 class="text-2xl font-black text-gray-800 mb-3">
                             Relokasi Lampu Jalan PJU Belopa dan Belopa Utara
                         </h2>
-                        <div class="flex items-center gap-4 mb-6">
+                        <div class="flex flex-wrap items-center gap-4 mb-3 text-sm">
                             <div class="flex items-center gap-2 text-gray-600">
                                 <i class="fas fa-calendar text-electric-orange"></i>
                                 <span>2023</span>
@@ -300,12 +131,12 @@
                                 <span>Kabupaten Luwu</span>
                             </div>
                         </div>
-                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        <p class="proj-desc text-sm text-gray-600 mb-4 leading-relaxed">
                             Proyek strategis pemasangan dan relokasi sistem penerangan jalan umum menggunakan teknologi LED modern yang hemat energi dan ramah lingkungan. Pekerjaan meliputi instalasi tiang, pemasangan luminaire, dan sistem kontrol otomatis.
                         </p>
                         
-                        <h3 class="text-xl font-black text-gray-800 mb-4">Scope Pekerjaan:</h3>
-                        <ul class="space-y-3 text-gray-600 mb-8">
+                        <h3 class="text-base font-black text-gray-800 mb-2">Scope Pekerjaan:</h3>
+                        <ul class="space-y-1 text-sm text-gray-600 mb-4">
                             <li class="flex items-center gap-3">
                                 <i class="fas fa-check text-green-500"></i>
                                 <span>Relokasi tiang lampu PJU existing</span>
@@ -324,23 +155,8 @@
                             </li>
                         </ul>
 
-                        <div class="grid grid-cols-3 gap-4 mb-6">
-                            <div class="text-center p-4 bg-blue-50 rounded-xl">
-                                <div class="text-2xl font-black text-electric-blue">150+</div>
-                                <div class="text-sm text-gray-600">Titik Lampu</div>
-                            </div>
-                            <div class="text-center p-4 bg-orange-50 rounded-xl">
-                                <div class="text-2xl font-black text-electric-orange">5km</div>
-                                <div class="text-sm text-gray-600">Jarak Jalan</div>
-                            </div>
-                            <div class="text-center p-4 bg-green-50 rounded-xl">
-                                <div class="text-2xl font-black text-green-600">LED</div>
-                                <div class="text-sm text-gray-600">Teknologi</div>
-                            </div>
-                        </div>
-
-                        <div class="bg-gray-100 rounded-xl p-4 mb-6">
-                            <h4 class="font-black text-gray-800 mb-2 flex items-center gap-2">
+                        <div class="bg-gray-0 rounded-xl p-1 mb-1">
+                            <h4 class="font-black text-gray-800 mb-1 flex items-center gap-3">
                                 <i class="fas fa-user-tie text-electric-orange"></i>
                                 Client
                             </h4>
@@ -348,31 +164,26 @@
                         </div>
                     </div>
                     
-                    <div class="relative">
-                        <img src="images/PJU.jpg" 
-                             alt="Proyek Penerangan Jalan Umum Belopa" 
-                             class="w-full h-auto rounded-2xl shadow-lg">
+                    <div class="proj-slider">
+                        <div class="proj-track">
+                            <div class="proj-slide"><img src="images/PJU.jpg" alt="Proyek Penerangan Jalan Umum Belopa"></div>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- Project 2 Detail -->
-            <div class="bg-white rounded-3xl p-8 shadow-2xl mb-16 card-hover">
+            
+<div class="proj-card bg-white rounded-3xl p-6 shadow-2xl mb-10 card-hover">
                 <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div class="proj-slider order-1 lg:order-2"><div class="proj-track"><div class="proj-slide"><img src="images/IKR.jpg" alt="Proyek IKR WiFi"></div></div></div>
                     <div class="order-2 lg:order-1">
-                        <img src="images/IKR.jpg" 
-                             alt="Proyek IKR WiFi" 
-                             class="w-full h-auto rounded-2xl shadow-lg">
-                    </div>
-                    <div class="order-1 lg:order-2">
-                        <div class="inline-flex items-center px-4 py-2 bg-green-500 text-white text-sm rounded-full mb-4 font-semibold">
+                        <div class="inline-flex items-center px-3 py-1.5 bg-green-500 text-white text-sm rounded-full mb-3 font-semibold">
                             <i class="fas fa-wifi mr-2"></i>
                             Telekomunikasi
                         </div>
-                        <h2 class="text-4xl font-black text-gray-800 mb-4">
+                        <h2 class="text-2xl font-black text-gray-800 mb-3">
                             Pekerjaan IKR WiFi
                         </h2>
-                        <div class="flex items-center gap-4 mb-6">
+                        <div class="flex flex-wrap items-center gap-4 mb-3 text-sm">
                             <div class="flex items-center gap-2 text-gray-600">
                                 <i class="fas fa-calendar text-green-500"></i>
                                 <span>2023</span>
@@ -382,12 +193,12 @@
                                 <span>Area Makassar</span>
                             </div>
                         </div>
-                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        <p class="proj-desc text-sm text-gray-600 mb-4 leading-relaxed">
                             Instalasi infrastruktur jaringan telekomunikasi dan sistem WiFi untuk area komersial dan residensial dengan teknologi fiber optic terbaru untuk kecepatan dan stabilitas maksimal.
                         </p>
                         
-                        <h3 class="text-xl font-black text-gray-800 mb-4">Teknologi yang Digunakan:</h3>
-                        <ul class="space-y-3 text-gray-600 mb-8">
+                        <h3 class="text-base font-black text-gray-800 mb-2">Teknologi yang Digunakan:</h3>
+                        <ul class="space-y-1.5 text-sm text-gray-600 mb-8">
                             <li class="flex items-center gap-3">
                                 <i class="fas fa-check text-green-500"></i>
                                 <span>Fiber Optic Network</span>
@@ -406,17 +217,17 @@
             </div>
 
             <!-- Project 3 Detail -->
-            <div class="bg-white rounded-3xl p-8 shadow-2xl card-hover">
+            <div class="proj-card bg-white rounded-3xl p-6 shadow-2xl mb-10 card-hover">
                 <div class="grid lg:grid-cols-2 gap-8 items-center">
                     <div>
-                        <div class="inline-flex items-center px-4 py-2 bg-orange-500 text-white text-sm rounded-full mb-4 font-semibold">
+                        <div class="inline-flex items-center px-3 py-1.5 bg-orange-500 text-white text-sm rounded-full mb-3 font-semibold">
                             <i class="fas fa-bolt mr-2"></i>
                             Distribusi Listrik
                         </div>
-                        <h2 class="text-4xl font-black text-gray-800 mb-4">
+                        <h2 class="text-2xl font-black text-gray-800 mb-3">
                             Instalasi Jaringan Distribusi
                         </h2>
-                        <div class="flex items-center gap-4 mb-6">
+                        <div class="flex flex-wrap items-center gap-4 mb-3 text-sm">
                             <div class="flex items-center gap-2 text-gray-600">
                                 <i class="fas fa-calendar text-orange-500"></i>
                                 <span>2024</span>
@@ -426,12 +237,12 @@
                                 <span>Sulawesi Selatan</span>
                             </div>
                         </div>
-                        <p class="text-lg text-gray-600 mb-6 leading-relaxed">
+                        <p class="proj-desc text-sm text-gray-600 mb-4 leading-relaxed">
                             Pembangunan jaringan listrik distribusi tegangan menengah dan rendah sesuai standar PLN dengan material berkualitas tinggi dan sistem proteksi yang komprehensif.
                         </p>
                         
-                        <h3 class="text-xl font-black text-gray-800 mb-4">Scope Pekerjaan:</h3>
-                        <ul class="space-y-3 text-gray-600">
+                        <h3 class="text-base font-black text-gray-800 mb-2">Scope Pekerjaan:</h3>
+                        <ul class="space-y-1.5 text-sm text-gray-600">
                             <li class="flex items-center gap-3">
                                 <i class="fas fa-check text-green-500"></i>
                                 <span>Jaringan distribusi TM/TR</span>
@@ -447,12 +258,418 @@
                         </ul>
                     </div>
                     
-                    <div class="relative">
-                        <img src="images/distribusi.jpg" 
-                             alt="Proyek Instalasi Jaringan Distribusi" 
-                             class="w-full h-auto rounded-2xl shadow-lg">
+                    <div class="proj-slider">
+                        <div class="proj-track">
+                            <div class="proj-slide"><img src="images/distribusi.jpg" alt="Proyek Instalasi Jaringan Distribusi"></div>
+                        </div>
                     </div>
                 </div>
+            </div>
+<div class="proj-card bg-white rounded-3xl p-6 shadow-2xl mb-10 card-hover">
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="inline-flex items-center px-3 py-1.5 bg-electric-orange text-white text-sm rounded-full mb-3 font-semibold">
+                            <i class="fas fa-home mr-2"></i>Pasang Baru Listrik
+                        </div>
+                        <h2 class="text-2xl font-black text-gray-800 mb-3">Program Bantuan Pasang Baru Listrik 900 VA</h2>
+                        <div class="flex flex-wrap items-center gap-4 mb-3 text-sm">
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-calendar text-electric-orange"></i>
+                                <span>September - Oktober 2026</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-map-marker-alt text-electric-orange"></i>
+                                <span>Kabupaten Luwu Timur, Sulawesi Selatan</span>
+                            </div>
+                        </div>
+                        <p class="proj-desc text-sm text-gray-600 mb-4 leading-relaxed">Pekerjaan penyambungan listrik rumah tangga di beberapa kecamatan di Luwu Timur, antara lain Wotu, Malili, Kalaena dan Burau, dalam program bantuan pasang baru listrik 900 VA Tahun 2026. Tim TRITAMA bekerja langsung di lokasi, mulai dari penarikan kabel hingga instalasi di rumah warga.</p>
+                        <h3 class="text-base font-black text-gray-800 mb-2">Scope Pekerjaan:</h3>
+                        <ul class="space-y-1.5 text-sm text-gray-600">
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Penarikan kabel sambungan rumah</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Instalasi di rumah penerima manfaat</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pemasangan di tiang dengan standar K3</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Dokumentasi lapangan per lokasi</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="proj-slider order-1 lg:order-2">
+                        <div class="proj-track">
+                            <div class="proj-slide"><img src="images/lutim-02.jpeg" alt="Tim TRITAMA membawa spanduk program pasang baru listrik di Pasipasi, Malili"></div>
+                            <div class="proj-slide"><img src="images/lutim-01.jpeg" alt="Penarikan kabel di dalam rumah, Tarengge, Wotu" loading="lazy"></div>
+                            <div class="proj-slide"><img src="images/lutim-06.jpeg" alt="Pekerjaan di tangga, Laro, Burau" loading="lazy"></div>
+                            <div class="proj-slide"><img src="images/lutim-03.jpeg" alt="Penyerahan perlengkapan ke warga, Kalaena Kiri" loading="lazy"></div>
+                            <div class="proj-slide"><img src="images/lutim-08.jpeg" alt="Dokumentasi bersama warga, Kalaena Kiri" loading="lazy"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<div class="proj-card bg-white rounded-3xl p-6 shadow-2xl mb-10 card-hover">
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="inline-flex items-center px-3 py-1.5 bg-green-500 text-white text-sm rounded-full mb-3 font-semibold">
+                            <i class="fas fa-bolt mr-2"></i>Instalasi Trafo
+                        </div>
+                        <h2 class="text-2xl font-black text-gray-800 mb-3">Pemasangan Trafo Distribusi di Atas Platform Tiang</h2>
+                        <div class="flex flex-wrap items-center gap-4 mb-3 text-sm">
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-calendar text-electric-orange"></i>
+                                <span>Oktober 2026</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-map-marker-alt text-electric-orange"></i>
+                                <span>Diduga sekitar Toddo Pulia, Kabupaten Maros</span>
+                            </div>
+                        </div>
+                        <p class="proj-desc text-sm text-gray-600 mb-4 leading-relaxed">Pekerjaan pemasangan trafo distribusi pada platform tiang. Trafo diangkat menggunakan crane lalu dipasang pada dudukan dan dirangkai oleh tim lapangan.</p>
+                        <h3 class="text-base font-black text-gray-800 mb-2">Scope Pekerjaan:</h3>
+                        <ul class="space-y-1.5 text-sm text-gray-600">
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pengangkatan trafo dengan crane</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pemasangan trafo pada platform tiang</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pemasangan perlengkapan sisi TM dan TR</span>
+                            </li>
+                        </ul>
+                        <p class="text-sm text-gray-500 mt-4"><i class="fas fa-info-circle text-electric-orange mr-2"></i>Lokasi ditentukan dari koordinat foto, mohon dikonfirmasi.</p>
+                    </div>
+                    <div class="proj-slider">
+                        <div class="proj-track">
+                            <div class="proj-slide"><img src="images/trafo-platform-02.jpeg" alt="Trafo diangkat dengan crane"></div>
+                            <div class="proj-slide"><img src="images/trafo-platform-01.jpeg" alt="Dua trafo terpasang di atas platform tiang" loading="lazy"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<div class="proj-card bg-white rounded-3xl p-6 shadow-2xl mb-10 card-hover">
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="inline-flex items-center px-3 py-1.5 bg-orange-500 text-white text-sm rounded-full mb-3 font-semibold">
+                            <i class="fas fa-industry mr-2"></i>Gardu Distribusi
+                        </div>
+                        <h2 class="text-2xl font-black text-gray-800 mb-3">Gardu Trafo dan Panel Jl. Urip Sumoharjo</h2>
+                        <div class="flex flex-wrap items-center gap-4 mb-3 text-sm">
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-calendar text-electric-orange"></i>
+                                <span>Agustus 2026</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-map-marker-alt text-electric-orange"></i>
+                                <span>Jl. Urip Sumoharjo, Panakkukang, Kota Makassar</span>
+                            </div>
+                        </div>
+                        <p class="proj-desc text-sm text-gray-600 mb-4 leading-relaxed">Pekerjaan gardu distribusi berupa trafo kembar pada tiang beserta panel pembagi. Tim melakukan pekerjaan pada panel dan pengaturan instalasi di lokasi.</p>
+                        <h3 class="text-base font-black text-gray-800 mb-2">Scope Pekerjaan:</h3>
+                        <ul class="space-y-1.5 text-sm text-gray-600">
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Instalasi trafo kembar pada tiang</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pekerjaan panel pembagi</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pemeriksaan dan penyambungan instalasi</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="proj-slider order-1 lg:order-2">
+                        <div class="proj-track">
+                            <div class="proj-slide"><img src="images/gardu-urip-01.jpeg" alt="Trafo kembar dan dua panel di Jl. Urip Sumoharjo"></div>
+                            <div class="proj-slide"><img src="images/gardu-urip-02.jpeg" alt="Pekerjaan pada panel box" loading="lazy"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<div class="proj-card bg-white rounded-3xl p-6 shadow-2xl mb-10 card-hover">
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="inline-flex items-center px-3 py-1.5 bg-electric-orange text-white text-sm rounded-full mb-3 font-semibold">
+                            <i class="fas fa-network-wired mr-2"></i>Jaringan Distribusi
+                        </div>
+                        <h2 class="text-2xl font-black text-gray-800 mb-3">Pekerjaan Jaringan Distribusi Untia</h2>
+                        <div class="flex flex-wrap items-center gap-4 mb-3 text-sm">
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-calendar text-electric-orange"></i>
+                                <span>November 2026</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-map-marker-alt text-electric-orange"></i>
+                                <span>Untia, Biringkanaya, Kota Makassar</span>
+                            </div>
+                        </div>
+                        <p class="proj-desc text-sm text-gray-600 mb-4 leading-relaxed">Pekerjaan jaringan distribusi dan penggantian tiang di wilayah Untia, Makassar, menggunakan truk crane dan pekerja yang bekerja di ketinggian dengan tangga dan tiang.</p>
+                        <h3 class="text-base font-black text-gray-800 mb-2">Scope Pekerjaan:</h3>
+                        <ul class="space-y-1.5 text-sm text-gray-600">
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Penggantian tiang dengan truk crane</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pekerjaan jaringan di ketinggian</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Penyambungan dan perapian jaringan</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="proj-slider">
+                        <div class="proj-track">
+                            <div class="proj-slide"><img src="images/untia-02.jpeg" alt="Truk crane dan penggantian tiang di Jl. Salodong, Untia"></div>
+                            <div class="proj-slide"><img src="images/untia-01.jpeg" alt="Pekerja di tiang dan tangga dekat SD Negeri Bojontai" loading="lazy"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<div class="proj-card bg-white rounded-3xl p-6 shadow-2xl mb-10 card-hover">
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="inline-flex items-center px-3 py-1.5 bg-green-500 text-white text-sm rounded-full mb-3 font-semibold">
+                            <i class="fas fa-tree mr-2"></i>Pemeliharaan Jalur
+                        </div>
+                        <h2 class="text-2xl font-black text-gray-800 mb-3">Pemangkasan Pohon dan Pembersihan Jalur Jaringan</h2>
+                        <div class="flex flex-wrap items-center gap-4 mb-3 text-sm">
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-calendar text-electric-orange"></i>
+                                <span>Mei - November 2026</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-map-marker-alt text-electric-orange"></i>
+                                <span>Kabupaten Gowa dan Kabupaten Maros</span>
+                            </div>
+                        </div>
+                        <p class="proj-desc text-sm text-gray-600 mb-4 leading-relaxed">Pemangkasan pohon dan pembersihan jalur di sekitar jaringan listrik untuk menjaga keandalan penyaluran. Dikerjakan di Parangloe (Gowa) dan Tanralili (Maros).</p>
+                        <h3 class="text-base font-black text-gray-800 mb-2">Scope Pekerjaan:</h3>
+                        <ul class="space-y-1.5 text-sm text-gray-600">
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pemangkasan pohon di sekitar jaringan</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pembersihan jalur jaringan</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pekerjaan lapangan sesuai K3</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="proj-slider order-1 lg:order-2">
+                        <div class="proj-track">
+                            <div class="proj-slide"><img src="images/pangkas-maros-01.jpeg" alt="Pemangkasan pohon di Toddo Pulia, Maros"></div>
+                            <div class="proj-slide"><img src="images/pangkas-gowa-01.jpeg" alt="Pemangkasan pohon di Belapunranga, Gowa" loading="lazy"></div>
+                            <div class="proj-slide"><img src="images/pangkas-maros-02.jpeg" alt="Pembersihan jalur di Toddo Pulia, Maros" loading="lazy"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+<div class="proj-card bg-white rounded-3xl p-6 shadow-2xl  card-hover">
+                <div class="grid lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <div class="inline-flex items-center px-3 py-1.5 bg-orange-500 text-white text-sm rounded-full mb-3 font-semibold">
+                            <i class="fas fa-box-open mr-2"></i>Material Kabel
+                        </div>
+                        <h2 class="text-2xl font-black text-gray-800 mb-3">Penanganan Material Kabel</h2>
+                        <div class="flex flex-wrap items-center gap-4 mb-3 text-sm">
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-calendar text-electric-orange"></i>
+                                <span>November 2026</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-map-marker-alt text-electric-orange"></i>
+                                <span>Kaluku Bodoa, Tallo, Kota Makassar</span>
+                            </div>
+                        </div>
+                        <p class="proj-desc text-sm text-gray-600 mb-4 leading-relaxed">Pekerjaan penanganan material kabel, mulai dari pemuatan drum kabel ke truk dengan crane hingga penataan material di lokasi pekerjaan.</p>
+                        <h3 class="text-base font-black text-gray-800 mb-2">Scope Pekerjaan:</h3>
+                        <ul class="space-y-1.5 text-sm text-gray-600">
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pemuatan drum kabel dengan crane</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Penataan material di lokasi</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <i class="fas fa-check text-green-500"></i>
+                                <span>Pengiriman material ke titik pekerjaan</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="proj-slider">
+                        <div class="proj-track">
+                            <div class="proj-slide"><img src="images/kabel-tallo-02.jpeg" alt="Crane memuat drum kabel ke truk"></div>
+                            <div class="proj-slide"><img src="images/kabel-tallo-01.jpeg" alt="Pekerja dan drum kabel di Jl. Teuku Umar Raya" loading="lazy"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dokumentasi Lapangan -->
+    <section id="dokumentasi" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center px-4 py-2 bg-electric-blue/10 text-electric-blue rounded-full font-semibold mb-6">
+                    <i class="fas fa-camera mr-2"></i>Dokumentasi
+                </div>
+                <h2 class="text-4xl font-black text-gray-800 mb-4">Dokumentasi Lapangan</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-electric-blue to-electric-orange rounded-full mx-auto"></div>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="images/lineman-tiang.jpg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/lineman-tiang.jpg" alt="Petugas bekerja di tiang listrik" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Pekerjaan di Tiang</span>
+                    </div>
+                </a>
+                <a href="images/petugas-tiang-sutm.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/petugas-tiang-sutm.jpeg" alt="Dua petugas memasang perlengkapan di tiang" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Jaringan Tegangan Menengah</span>
+                    </div>
+                </a>
+                <a href="images/lampu-jalan-bucket.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/lampu-jalan-bucket.jpeg" alt="Pekerja di bucket truk memasang lampu jalan" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Pemasangan Lampu Jalan</span>
+                    </div>
+                </a>
+                <a href="images/pasang-kabel-gedung.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/pasang-kabel-gedung.jpeg" alt="Pekerja memasang kabel di dinding gedung" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Instalasi Gedung</span>
+                    </div>
+                </a>
+                <a href="images/instalasi-stopkontak.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/instalasi-stopkontak.jpeg" alt="Instalasi stopkontak dan alat ukur" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Instalasi Dalam Ruangan</span>
+                    </div>
+                </a>
+                <a href="images/ukur-panel-listrik.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/ukur-panel-listrik.jpeg" alt="Pengukuran panel listrik dengan clamp meter" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Pengukuran Panel</span>
+                    </div>
+                </a>
+                <a href="images/lutim-04.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/lutim-04.jpeg" alt="Pekerjaan di Laro, Burau, Luwu Timur" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Luwu Timur - Laro</span>
+                    </div>
+                </a>
+                <a href="images/lutim-05.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/lutim-05.jpeg" alt="Pekerjaan instalasi rumah di Luwu Timur" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Luwu Timur - Instalasi</span>
+                    </div>
+                </a>
+                <a href="images/lutim-07.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/lutim-07.jpeg" alt="Pekerjaan di Lewonu, Burau, Luwu Timur" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Luwu Timur - Lewonu</span>
+                    </div>
+                </a>
+                <a href="images/PJU.jpg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/PJU.jpg" alt="Panel dan lemari kontrol PJU" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Panel PJU</span>
+                    </div>
+                </a>
+                <a href="images/bagan-organisasi.png" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/bagan-organisasi.png" alt="Bagan struktur organisasi TRITAMA" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Bagan Organisasi</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Program Magang -->
+    <section id="magang" class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <div class="inline-flex items-center px-4 py-2 bg-electric-orange text-white rounded-full font-semibold mb-6">
+                    <i class="fas fa-user-graduate mr-2"></i>Program Magang
+                </div>
+                <h2 class="text-4xl font-black text-gray-800 mb-4">Kegiatan Magang</h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-electric-blue to-electric-orange rounded-full mx-auto mb-6"></div>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    TRITAMA menerima mahasiswa magang untuk belajar langsung dunia kerja kelistrikan, mulai dari pengenalan peralatan hingga praktik di lapangan.
+                </p>
+                <p class="mt-3 text-gray-700 font-semibold">
+                    <i class="fas fa-university text-electric-orange mr-2"></i>
+                    <a href="https://uin-alauddin.ac.id/" target="_blank" rel="noopener" class="hover:text-electric-blue">Mahasiswa UIN Alauddin Makassar</a>
+                </p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="images/magang-02.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/magang-02.jpeg" alt="Mahasiswa magang bersama tim di kantor TRITAMA" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Bersama Tim TRITAMA</span>
+                    </div>
+                </a>
+                <a href="images/magang-01.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/magang-01.jpeg" alt="Mahasiswa magang di lokasi praktik dengan peralatan" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Praktik Lapangan</span>
+                    </div>
+                </a>
+                <a href="images/magang-05.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/magang-05.jpeg" alt="Peninjauan peralatan dan perlengkapan kerja" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Pengenalan Peralatan</span>
+                    </div>
+                </a>
+                <a href="images/magang-03.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/magang-03.jpeg" alt="Penyerahan plakat Alauddin di depan kantor TRITAMA" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Penyerahan Plakat</span>
+                    </div>
+                </a>
+                <a href="images/magang-04.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/magang-04.jpeg" alt="Penyerahan sertifikat apresiasi" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Sertifikat Apresiasi</span>
+                    </div>
+                </a>
+                <a href="images/magang-06.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/magang-06.jpeg" alt="Foto bersama kegiatan magang" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Foto Bersama</span>
+                    </div>
+                </a>
+                <a href="images/kegiatan-pln-01.jpeg" target="_blank" rel="noopener" class="group relative block overflow-hidden rounded-2xl shadow-lg card-hover bg-white">
+                    <img src="images/kegiatan-pln-01.jpeg" alt="Kegiatan keselamatan kerja bersama petugas PLN" loading="lazy" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500">
+                    <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent p-4">
+                        <span class="text-white font-semibold">Kegiatan Keselamatan Kerja</span>
+                    </div>
+                </a>
             </div>
         </div>
     </section>
@@ -525,22 +742,6 @@
         </div>
     </footer>
 
-    <script>
-        function toggleMobileMenu() {
-            $('#mobileMenu').slideToggle(300);
-        }
-
-        $(document).ready(function() {
-            $('a[href^="#"]').on('click', function(e) {
-                e.preventDefault();
-                var target = $(this.getAttribute('href'));
-                if(target.length) {
-                    $('html, body').animate({
-                        scrollTop: target.offset().top - 80
-                    }, 800);
-                }
-            });
-        });
-    </script>
+    <script src="js/main.js"></script>
 </body>
 </html>
