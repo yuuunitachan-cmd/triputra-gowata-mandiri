@@ -120,6 +120,27 @@
                 description: "Pembangunan jaringan listrik distribusi tegangan menengah dan rendah sesuai standar PLN dengan material berkualitas tinggi dan sistem proteksi yang komprehensif.",
                 stats: ["10km", "TM/TR", "PLN"],
                 image: "images/distribusi.jpg"
+            },
+            {
+                category: "Pasang Baru Listrik",
+                title: "Pekerjaan Instalasi Listrik Rumah",
+                description: "Penyambungan dan instalasi listrik rumah tangga di beberapa kecamatan Luwu Timur dalam program bantuan pasang baru listrik 900 VA Tahun 2026.",
+                stats: ["900VA", "Lutim", "2026"],
+                image: "images/lutim-02.jpeg"
+            },
+            {
+                category: "Pekerjaan PLN",
+                title: "Proses Pekerjaan PLN",
+                description: "Rangkaian proses pemeliharaan jaringan PLN, mulai dari pemasangan trafo, gardu dan panel, jaringan distribusi, pemangkasan pohon, hingga penanganan material kabel.",
+                stats: ["Trafo", "Gardu", "2026"],
+                image: "images/gardu-urip-01.jpeg"
+            },
+            {
+                category: "Pemancangan Tiang",
+                title: "Pemancangan Tiang Listrik",
+                description: "Pekerjaan pemancangan tiang listrik di Kabupaten Maros dan Pangkep, mulai dari penggalian lubang pancang hingga pendirian tiang beton.",
+                stats: ["Maros", "Pangkep", "2026"],
+                image: "images/pemancangan-02.jpeg"
             }
         ];
 
@@ -281,7 +302,13 @@ _*Pesan otomatis dari website TRITAMA*_`;
     
     // Redirect ke WhatsApp
     const whatsappUrl = `https://wa.me/6285341306123?text=${encodedText}`;
-    window.open(whatsappUrl, '_blank');
+    const waWindow = window.open(whatsappUrl, '_blank');
+    
+    if (!waWindow || waWindow.closed || typeof waWindow.closed === 'undefined') {
+        // Popup diblokir browser: kasih link manual supaya pesan tidak hilang
+        showNotification('error', 'Popup diblokir. <a href="' + whatsappUrl + '" target="_blank" class="underline font-semibold">Klik di sini untuk buka WhatsApp</a>.');
+        return;
+    }
     
     // Tampilkan notifikasi sukses
     showNotification('success', 'Buka WhatsApp untuk mengirim pesan konsultasi!');
@@ -400,5 +427,134 @@ document.addEventListener('DOMContentLoaded', function () {
         sl.addEventListener('mouseenter', function () { clearInterval(timer); });
         sl.addEventListener('mouseleave', start);
         go(0); start();
+    });
+});
+
+// ===== Highlight menu aktif sesuai section yang terlihat (hanya berjalan di index.html) =====
+document.addEventListener('DOMContentLoaded', function () {
+    var sectionIds = ['beranda', 'tentang', 'layanan', 'struktur', 'kontak'];
+    var sections = sectionIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if (sections.length === 0) return; // bukan index.html
+
+    function setActive(id) {
+        document.querySelectorAll('a.nav-link[href="#' + id + '"], #mobileMenu a[href="#' + id + '"]').forEach(function (el) {
+            el.classList.add('active-section');
+        });
+    }
+    function clearActive() {
+        document.querySelectorAll('.nav-link.active-section, #mobileMenu a.active-section').forEach(function (el) {
+            el.classList.remove('active-section');
+        });
+    }
+
+    var current = null;
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                current = entry.target.id;
+            }
+        });
+        if (current) { clearActive(); setActive(current); }
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+
+    sections.forEach(function (s) { observer.observe(s); });
+});
+
+// ===== Lightbox "Lihat Detail" foto proyek =====
+document.addEventListener('DOMContentLoaded', function () {
+    var sliders = document.querySelectorAll('.proj-slider');
+    if (sliders.length === 0) return;
+
+    var modal = document.createElement('div');
+    modal.className = 'lightbox-overlay';
+    modal.innerHTML =
+        '<button type="button" class="lightbox-close" aria-label="Tutup"><i class="fas fa-times"></i></button>' +
+        '<button type="button" class="lightbox-arrow lightbox-prev" aria-label="Foto sebelumnya"><i class="fas fa-chevron-left"></i></button>' +
+        '<div class="lightbox-body">' +
+            '<img class="lightbox-img" src="" alt="">' +
+            '<div class="lightbox-caption">' +
+                '<span class="lightbox-badge"></span>' +
+                '<h3 class="lightbox-title"></h3>' +
+                '<p class="lightbox-desc"></p>' +
+                '<span class="lightbox-count"></span>' +
+            '</div>' +
+        '</div>' +
+        '<button type="button" class="lightbox-arrow lightbox-next" aria-label="Foto berikutnya"><i class="fas fa-chevron-right"></i></button>';
+    document.body.appendChild(modal);
+
+    var imgEl = modal.querySelector('.lightbox-img');
+    var badgeEl = modal.querySelector('.lightbox-badge');
+    var titleEl = modal.querySelector('.lightbox-title');
+    var descEl = modal.querySelector('.lightbox-desc');
+    var countEl = modal.querySelector('.lightbox-count');
+
+    var current = { imgs: [], idx: 0 };
+
+    function render() {
+        var item = current.imgs[current.idx];
+        imgEl.src = item.src;
+        imgEl.alt = item.alt;
+        descEl.textContent = item.alt;
+        countEl.textContent = current.imgs.length > 1 ? (current.idx + 1) + ' / ' + current.imgs.length : '';
+    }
+    function openModal(imgs, idx, badge, title) {
+        current.imgs = imgs; current.idx = idx || 0;
+        badgeEl.textContent = badge || '';
+        titleEl.textContent = title || '';
+        render();
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    }
+    function closeModal() {
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+    function go(dir) {
+        if (current.imgs.length < 2) return;
+        current.idx = (current.idx + dir + current.imgs.length) % current.imgs.length;
+        render();
+    }
+
+    modal.querySelector('.lightbox-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    modal.querySelector('.lightbox-prev').addEventListener('click', function (e) { e.stopPropagation(); go(-1); });
+    modal.querySelector('.lightbox-next').addEventListener('click', function (e) { e.stopPropagation(); go(1); });
+    document.addEventListener('keydown', function (e) {
+        if (!modal.classList.contains('open')) return;
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowLeft') go(-1);
+        if (e.key === 'ArrowRight') go(1);
+    });
+
+    sliders.forEach(function (sl) {
+        var card = sl.closest('.proj-card');
+        var badgeDiv = card ? card.querySelector('div.inline-flex') : null;
+        var badgeText = badgeDiv ? badgeDiv.textContent.trim() : '';
+        var titleNode = card ? card.querySelector('h2') : null;
+        var titleText = titleNode ? titleNode.textContent.trim() : '';
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'proj-detail-btn';
+        btn.innerHTML = '<i class="fas fa-expand"></i> Lihat Detail';
+        sl.appendChild(btn);
+
+        function openFromHere() {
+            var imgs = Array.prototype.map.call(sl.querySelectorAll('.proj-slide img'), function (im) {
+                return { src: im.getAttribute('src'), alt: im.getAttribute('alt') || '' };
+            });
+            var track = sl.querySelector('.proj-track');
+            var startIdx = 0;
+            if (track && track.style.transform) {
+                var m = track.style.transform.match(/-([0-9.]+)%/);
+                if (m) startIdx = Math.round(parseFloat(m[1]) / 100) % imgs.length;
+            }
+            openModal(imgs, startIdx, badgeText, titleText);
+        }
+        btn.addEventListener('click', function (e) { e.stopPropagation(); openFromHere(); });
+        sl.addEventListener('click', function (e) {
+            if (e.target.closest('.proj-nav') || e.target.closest('.proj-dot') || e.target.closest('.proj-detail-btn')) return;
+            openFromHere();
+        });
     });
 });
